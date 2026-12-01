@@ -6,11 +6,18 @@ plugins {
 }
 
 def hubVersion = project.version.toString()
-def line = libs.versions.org4j.get()
-def libraries = libs.versions.libraries.get()
-// A line's libraries are that major: 1.x-SNAPSHOT takes 1.+.
-if (libraries != "${line.tokenize('.')[0]}.+") {
-    throw new GradleException("libraries is $libraries, the line is $line: set it to ${line.tokenize('.')[0]}.+")
+def catalogFile = versionCatalogs.named('libs')
+def major = catalogFile.findVersion('org4j').get().requiredVersion.tokenize('.')[0]
+// The org4j libraries: the catalog's io.github.org4j entries, each pinned by a version of its own name.
+def libraries = catalogFile.libraryAliases
+        .collect { catalogFile.findLibrary(it).get().get().module }
+        .findAll { it.group == 'io.github.org4j' }
+        *.name
+def unpinned = libraries.findAll { name ->
+    !(catalogFile.findVersion(name).map { it.requiredVersion }.orElse('') ==~ /${major}\.\d+\.\d+/)
+}
+if (unpinned) {
+    throw new GradleException("each org4j library needs its own ${major}.Y.Z release in the catalog: $unpinned")
 }
 
 catalog {
@@ -19,7 +26,7 @@ catalog {
         version('org4j', hubVersion) // the release, in place of the line
         // A local build (org4jSource=local) takes the libraries' line from ~/.m2, not a release.
         if (hubVersion.endsWith('-SNAPSHOT')) {
-            version('libraries', hubVersion)
+            libraries.each { version(it, hubVersion) }
         }
     }
 }
