@@ -3,7 +3,7 @@
 # X.Y.Z: for starting a major (X.0.0), when every repository releases. Everyday releases are a tag
 # in the one repository that changed (README.md §Versions). Each step tags the head of branch X.x
 # and waits for its release run; a wave starts only when the one before it is out. Each library's
-# gradle.properties must name hub X.Y.Z first. Run it from the hub; the libraries are its siblings.
+# gradle.properties must name hub X.Y.Z first, and the hub's catalog every library at X.Y.Z. Run it from the hub; the libraries are its siblings.
 set -euo pipefail
 
 version=${1:?usage: release-train.sh X.Y.Z}

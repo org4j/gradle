@@ -1,9 +1,18 @@
 # Weekly, one grouped pull request per ecosystem: the version catalog (gradle/libs.versions.toml,
 # which every build, gradle-plugins too, reads) and the workflows' actions.
 version: 2
+registries:
+  # The org4j libraries' releases, so the catalog's pins move too. ORG4J_PACKAGES_TOKEN is a
+  # Dependabot secret: a classic token with read:packages.
+  org4j:
+    type: maven-repository
+    url: https://maven.pkg.github.com/org4j
+    username: x-access-token
+    password: ${{secrets.ORG4J_PACKAGES_TOKEN}}
 updates:
   - package-ecosystem: gradle
     directory: /
+    registries: [org4j]
     schedule:
       interval: weekly
     groups:

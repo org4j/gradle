@@ -39,21 +39,21 @@ Release branches and tags, with one major for the whole set and each repository 
 - Each repository has its own version and releases only when it changed: a tag `vX.Y.Z` on `X.x`
   publishes `X.Y.Z` once, with a GitHub release (`release.yml` for the hub, `library.yml` for a
   library; `.github/scripts/release-version.sh` refuses a tag off its line).
-- The hub's version is `org4j`: its catalog and plugins. The catalog names every library by its
-  major only (`libraries = "1.+"`), so a service resolves the newest 1.x of each without a new hub,
-  and keeps its build exact with Gradle's dependency locking. The hub releases when the hub itself
-  changes, not when a library does.
+- The hub's version is `org4j`: its catalog and plugins. The catalog pins each library's exact
+  release by the library's name (`error = "1.0.0"`), so `org4jVersion` alone fixes every org4j
+  version a service builds with, with no lockfile. A library's release reaches services through
+  the next hub release: Dependabot proposes the new version here, and the hub releases with it.
 - A library builds and releases on the hub release in its `gradle.properties` (`org4jVersion`), and
   publishes the versions of the other org4j libraries it was built on, so a user gets at least those.
 - On a branch every version is the line, `1.x-SNAPSHOT`. It is never published; it exists for local
   builds (`./gradlew publishToMavenLocal`, `org4jSource=local`), where the catalog pins every
-  library to the line instead of `1.+`.
+  library to the line instead of its release.
 - A push or a pull request runs `check` only. Nothing is published from a branch. The published
   catalog must hold no `-SNAPSHOT`.
 - A change across libraries releases in dependency order: the library that adds an API first, then
   the one that uses it, once its pull request builds on that release.
 - `scripts/release-train.sh X.Y.Z` tags all 15 at one version, wave by wave: for starting a major
-  (`X.0.0`), not for everyday releases.
+  (`X.0.0`), not for everyday releases. The catalog names every library at X.Y.Z before it starts.
 - Dependabot proposes the catalog's and the workflows' updates weekly, grouped (`.github/dependabot.yml`).
 
 ## Building on org4j
