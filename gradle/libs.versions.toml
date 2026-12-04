@@ -30,6 +30,7 @@ vault = "1.0.0"
 filestore = "1.0.0"
 outbox = "1.0.0"
 idempotency = "1.0.0"
+phone-auth = "1.0.0"
 observability = "1.1.0"
 keycloak-admin = "1.0.0"
 security = "1.0.0"
@@ -122,6 +123,7 @@ masking = { module = "io.github.org4j:masking", version.ref = "masking" }
 breaker = { module = "io.github.org4j:breaker", version.ref = "breaker" }
 outbox = { module = "io.github.org4j:outbox", version.ref = "outbox" }
 idempotency = { module = "io.github.org4j:idempotency", version.ref = "idempotency" }
+phone-auth = { module = "io.github.org4j:phone-auth", version.ref = "phone-auth" }
 config = { module = "io.github.org4j:config", version.ref = "config" }
 filestore = { module = "io.github.org4j:filestore", version.ref = "filestore" }
 
