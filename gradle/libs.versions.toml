@@ -14,6 +14,7 @@ spotless = "8.11.0"
 wiremock = "3.13.2"
 aws-sdk = "2.59.0"
 google-java-format = "1.30.0"
+bouncycastle = "1.87"
 # The hub's own version: its catalog and plugins. On a branch it is the line (1.x-SNAPSHOT, local
 # builds only); a release tag vX.Y.Z publishes the catalog with X.Y.Z here (README.md §Versions).
 org4j = "1.x-SNAPSHOT"
@@ -100,6 +101,8 @@ jakarta-annotation = { module = "jakarta.annotation:jakarta.annotation-api" }
 spring-security-web = { module = "org.springframework.security:spring-security-web" }
 spring-security-oauth2-client = { module = "org.springframework.security:spring-security-oauth2-client" }
 spring-security-test = { module = "org.springframework.security:spring-security-test" }
+# Argon2id for Spring Security's Argon2PasswordEncoder.
+bcprov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
 jakarta-servlet = { module = "jakarta.servlet:jakarta.servlet-api" }
 jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind" }
 jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations" }
