@@ -101,6 +101,7 @@ jakarta-annotation = { module = "jakarta.annotation:jakarta.annotation-api" }
 spring-security-web = { module = "org.springframework.security:spring-security-web" }
 spring-security-oauth2-client = { module = "org.springframework.security:spring-security-oauth2-client" }
 spring-security-test = { module = "org.springframework.security:spring-security-test" }
+spring-security-crypto = { module = "org.springframework.security:spring-security-crypto" }
 # Argon2id for Spring Security's Argon2PasswordEncoder.
 bcprov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
 jakarta-servlet = { module = "jakarta.servlet:jakarta.servlet-api" }
