@@ -154,6 +154,61 @@ def verifyNullMarked = tasks.register('verifyNullMarked') {
 }
 tasks.named('check') { dependsOn verifyNullMarked }
 
+// Explicit types: `check` fails on `var` in any Java source set (locals, loop variables, resources,
+// lambda parameters, record patterns), naming the line. Strings and comments are blanked first.
+def verifyNoVar = tasks.register('verifyNoVar') {
+    def sources = fileTree('src') { include '**/*.java' }
+    def root = projectDir
+    def passed = layout.buildDirectory.file('verifyNoVar/passed')
+    inputs.files(sources)
+    outputs.file(passed)
+    doLast {
+        // Comments, strings, text blocks and char literals become spaces; newlines stay, so offsets keep their line.
+        def codeOnly = { String text ->
+            def code = text.toCharArray()
+            int i = 0
+            while (i < code.length) {
+                int end
+                if (text.startsWith('//', i)) {
+                    end = text.indexOf('\n', i)
+                    if (end < 0) end = code.length
+                } else if (text.startsWith('/*', i)) {
+                    end = text.indexOf('*/', i + 2)
+                    end = end < 0 ? code.length : end + 2
+                } else if (text.startsWith('"""', i)) {
+                    end = i + 3
+                    while (end < code.length && !text.startsWith('"""', end)) end += text.charAt(end) == ('\\' as char) ? 2 : 1
+                    end = Math.min(end + 3, code.length)
+                } else if (text.charAt(i) == ('"' as char) || text.charAt(i) == ('\'' as char)) {
+                    char quote = text.charAt(i)
+                    end = i + 1
+                    while (end < code.length && code[end] != quote && code[end] != ('\n' as char)) end += code[end] == ('\\' as char) ? 2 : 1
+                    end = Math.min(end + 1, code.length)
+                } else {
+                    i++
+                    continue
+                }
+                for (int k = i; k < end; k++) if (code[k] != ('\n' as char)) code[k] = ' ' as char
+                i = end
+            }
+            new String(code)
+        }
+        def found = []
+        sources.files.sort().each { file ->
+            def code = codeOnly(file.text)
+            // `var` is a type only before a variable's name; `int var`, `var.size()` or `var = 1` are a name.
+            def uses = code =~ /\bvar\s+([\p{javaJavaIdentifierStart}][\p{javaJavaIdentifierPart}]*)/
+            while (uses.find()) {
+                def line = code.substring(0, uses.start()).count('\n') + 1
+                found << "${root.toPath().relativize(file.toPath())}:${line}: var ${uses.group(1)}"
+            }
+        }
+        if (found) throw new GradleException("`var` in ${root.name}; write each variable's type instead:\n  ${found.join('\n  ')}")
+        passed.get().asFile.text = ''
+    }
+}
+tasks.named('check') { dependsOn verifyNoVar }
+
 // One architecture for every service (ArchitectureRules): controllers call services, only a service
 // implementation, a workflow or configuration reaches a repository, nothing calls a controller, a
 // constant lives in a ConstantUtils or *Constants class, no Map<String, Object> (a DTO instead), and
