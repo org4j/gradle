@@ -64,21 +64,21 @@ class Org4jSettingsTest {
 
   @Test
   void releaseTakesTheReleaseFromTheRegistry() throws IOException {
-    var output = consumer("release").build().getOutput();
+      String output = consumer("release").build().getOutput();
 
     assertTrue(output.contains("origin=registry-release"), output);
   }
 
   @Test
   void aSnapshotVersionIsRefused() throws IOException {
-    var output = consumer("release", "-Porg4jVersion=9.x-SNAPSHOT").buildAndFail().getOutput();
+      String output = consumer("release", "-Porg4jVersion=9.x-SNAPSHOT").buildAndFail().getOutput();
 
     assertTrue(output.contains("write a release, X.Y.Z"), output);
   }
 
   @Test
   void localTakesTheLineFromMavenLocal() throws IOException {
-    var output = consumer("local").build().getOutput();
+      String output = consumer("local").build().getOutput();
 
     assertTrue(output.contains("origin=maven-local"), output);
   }
@@ -98,7 +98,7 @@ class Org4jSettingsTest {
         }
         """);
 
-    var output =
+      String output =
         runner(consumer, "probe", "-Porg4jSource=release", "-Porg4jVersion=9.9.9")
             .build()
             .getOutput();
@@ -108,14 +108,14 @@ class Org4jSettingsTest {
 
   @Test
   void snapshotIsNoSourceAnyMore() throws IOException {
-    var output = consumer("snapshot").buildAndFail().getOutput();
+      String output = consumer("snapshot").buildAndFail().getOutput();
 
     assertTrue(output.contains("set it to one of [local, release]"), output);
   }
 
   @Test
   void anUnknownSourceNamesTheChoices() throws IOException {
-    var output = consumer("nexus").buildAndFail().getOutput();
+      String output = consumer("nexus").buildAndFail().getOutput();
 
     assertTrue(output.contains("set it to one of [local, release]"), output);
   }
@@ -125,7 +125,7 @@ class Org4jSettingsTest {
     write(consumer, "settings.gradle", "plugins { id 'io.github.org4j.settings' }");
     write(consumer, "build.gradle", "");
 
-    var output = runner(consumer, "help", "-Porg4jSource=release").buildAndFail().getOutput();
+      String output = runner(consumer, "help", "-Porg4jSource=release").buildAndFail().getOutput();
 
     assertTrue(output.contains("org4jVersion is not set"), output);
   }
@@ -141,7 +141,7 @@ class Org4jSettingsTest {
             doLast { println "origin=$origin" }
         }
         """);
-    var arguments = new ArrayList<>(List.of("origin", "-Porg4jSource=" + source));
+      ArrayList<String> arguments = new ArrayList<>(List.of("origin", "-Porg4jSource=" + source));
     arguments.add("-Porg4jVersion=9.9.9");
     arguments.addAll(List.of(extra));
     return runner(consumer, arguments.toArray(String[]::new));
@@ -158,7 +158,7 @@ class Org4jSettingsTest {
   }
 
   private static GradleRunner runner(Path project, String... arguments) {
-    var all = new ArrayList<>(List.of(arguments));
+      ArrayList<String> all = new ArrayList<>(List.of(arguments));
     all.add("-Porg4jRegistry=" + registry.toUri());
     all.add("-Dmaven.repo.local=" + mavenLocal); // mavenLocal() reads this instead of ~/.m2
     return GradleRunner.create()
@@ -168,7 +168,7 @@ class Org4jSettingsTest {
   }
 
   private static void write(Path dir, String path, String text) throws IOException {
-    var file = dir.resolve(path);
+      Path file = dir.resolve(path);
     Files.createDirectories(file.getParent());
     Files.writeString(file, text);
   }

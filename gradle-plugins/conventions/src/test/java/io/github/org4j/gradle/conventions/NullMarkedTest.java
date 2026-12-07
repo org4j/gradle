@@ -43,7 +43,7 @@ class NullMarkedTest {
     write("src/main/java/demo/bin/package-info.java", "package demo.bin;\n");
     write("src/main/java/demo/bin/Bin.java", "package demo.bin;\n\nclass Bin {}\n");
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("src/main/java/demo/bin"), output);
     assertTrue(output.contains("src/main/java/demo/card"), output);
@@ -63,7 +63,7 @@ class NullMarkedTest {
         """);
     write("src/main/java/demo/card/Card.java", "package demo.card;\n\nclass Card {}\n");
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("src/main/java/demo/card"), output);
   }
@@ -86,7 +86,7 @@ class NullMarkedTest {
   }
 
   private void write(String path, String text) throws IOException {
-    var file = build.resolve(path);
+      Path file = build.resolve(path);
     Files.createDirectories(file.getParent());
     Files.writeString(file, text);
   }

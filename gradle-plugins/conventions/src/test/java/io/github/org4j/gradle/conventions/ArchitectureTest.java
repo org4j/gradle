@@ -27,7 +27,7 @@ class ArchitectureTest {
         """
             .formatted(System.getProperty("catalog")));
     write("build.gradle", "plugins { id 'io.github.org4j.java' }\n");
-    for (var pkg : new String[] {"controller", "service", "config", "utils"}) {
+    for (String pkg : new String[] {"controller", "service", "config", "utils"}) {
       write(
           "src/main/java/demo/" + pkg + "/package-info.java",
           "@org.jspecify.annotations.NullMarked\npackage demo." + pkg + ";\n");
@@ -70,7 +70,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("a controller calls services"), output);
     assertTrue(output.contains("demo.controller.DemoController"), output);
@@ -94,7 +94,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("constants are kept apart"), output);
     assertTrue(output.contains("DemoService.TIMEOUT"), output);
@@ -116,7 +116,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("never a Map<String, Object>"), output);
     assertTrue(output.contains("DemoService.body(java.lang.String)"), output);
@@ -142,7 +142,7 @@ class ArchitectureTest {
         dependencies { implementation 'org.springframework.boot:spring-boot' }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("what goes over the wire is a DTO in model"), output);
     assertTrue(output.contains("demo.service.JobRequest"), output);
@@ -172,7 +172,7 @@ class ArchitectureTest {
         dependencies { implementation 'tools.jackson.core:jackson-databind' }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("a mapper in mapper maps a response"), output);
     assertTrue(output.contains("demo.service.DemoService"), output);
@@ -203,7 +203,7 @@ class ArchitectureTest {
         dependencies { implementation 'tools.jackson.core:jackson-databind' }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("JSON is read into a DTO in model"), output);
     assertTrue(output.contains("demo.property.Callers"), output);
@@ -237,7 +237,7 @@ class ArchitectureTest {
         dependencies { implementation 'org.springframework:spring-web' }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("an outgoing call is an @HttpExchange interface in client"), output);
     assertTrue(output.contains("demo.service.DemoService"), output);
@@ -270,7 +270,7 @@ class ArchitectureTest {
         dependencies { implementation 'org.springframework:spring-web' }
         """);
 
-    var output = runner().build().getOutput();
+      String output = runner().build().getOutput();
 
     assertFalse(output.contains("The architecture is broken"), output);
   }
@@ -301,7 +301,7 @@ class ArchitectureTest {
         dependencies { implementation 'org.springframework:spring-core' }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("never a map of name, value pairs"), output);
     assertTrue(output.contains("demo.utils.Forms"), output);
@@ -326,7 +326,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("never built from name, value pairs"), output);
     assertTrue(output.contains("Bodies.pairs([Ljava.lang.String;)"), output);
@@ -357,7 +357,7 @@ class ArchitectureTest {
         dependencies { implementation 'tools.jackson.core:jackson-databind' }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("only a mapper reshapes a JSON tree"), output);
     assertTrue(output.contains("demo.utils.Trees"), output);
@@ -385,7 +385,7 @@ class ArchitectureTest {
         dependencies { implementation 'com.zaxxer:HikariCP' }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("@EnableModulePersistence builds them from org4j"), output);
     assertTrue(output.contains("demo.config.DemoPersistenceConfig"), output);
@@ -446,7 +446,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("a service throws GeneralException"), output);
     assertTrue(output.contains("java.lang.IllegalStateException"), output);
@@ -508,7 +508,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().build().getOutput();
+      String output = runner().build().getOutput();
 
     assertFalse(output.contains("The architecture is broken"), output);
   }
@@ -531,7 +531,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().build().getOutput();
+      String output = runner().build().getOutput();
 
     assertFalse(output.contains("The architecture is broken"), output);
   }
@@ -558,7 +558,7 @@ class ArchitectureTest {
         "src/main/java/demo/service/JobRequest.java",
         "package demo.service;\n\npublic record JobRequest(String jobId) {}\n");
 
-    var output = runner().build().getOutput();
+      String output = runner().build().getOutput();
 
     assertFalse(output.contains("The architecture is broken"), output);
   }
@@ -569,7 +569,7 @@ class ArchitectureTest {
         "src/main/java/demo/utils/DemoStatus.java",
         "package demo.utils;\n\npublic enum DemoStatus { ACTIVE, CLOSED }\n");
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("an enum lives in enums, apart from the constants"), output);
     assertTrue(output.contains("demo.utils.DemoStatus"), output);
@@ -584,7 +584,7 @@ class ArchitectureTest {
         "src/main/java/demo/enums/DemoStatuses.java",
         "package demo.enums;\n\npublic record DemoStatuses(String active) {}\n");
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("enums holds enums only"), output);
     assertTrue(output.contains("demo.enums.DemoStatuses"), output);
@@ -596,7 +596,7 @@ class ArchitectureTest {
         "src/main/java/demo/utils/DemoExceptionStatus.java",
         "package demo.utils;\n\npublic record DemoExceptionStatus(String code) {}\n");
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("error codes are an enum"), output);
   }
@@ -664,7 +664,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().build().getOutput();
+      String output = runner().build().getOutput();
 
     assertFalse(output.contains("The architecture is broken"), output);
   }
@@ -695,7 +695,7 @@ class ArchitectureTest {
         dependencies { implementation 'org.springframework:spring-beans' }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(
         output.contains("dependencies must be injected via constructors, never fields"), output);
@@ -716,7 +716,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(
         output.contains(
@@ -744,7 +744,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(
         output.contains("production code must use SLF4J, never java.util.logging"), output);
@@ -767,7 +767,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(
         output.contains(
@@ -792,7 +792,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(
         output.contains(
@@ -820,7 +820,7 @@ class ArchitectureTest {
         dependencies { implementation 'org.springframework:spring-context' }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("a service lives in service"), output);
     assertTrue(output.contains("demo.config.DemoService"), output);
@@ -845,7 +845,7 @@ class ArchitectureTest {
         dependencies { implementation 'org.springframework:spring-context' }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("a repository lives in repository"), output);
     assertTrue(output.contains("demo.service.OrderRepository"), output);
@@ -885,7 +885,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("a repository never depends on services or controllers"), output);
     assertTrue(output.contains("demo.repository.DemoRepository"), output);
@@ -931,7 +931,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("service layers must be free of cyclic dependencies"), output);
     assertTrue(output.contains("Cycle detected"), output);
@@ -958,7 +958,7 @@ class ArchitectureTest {
         dependencies { implementation 'org.springframework:spring-tx' }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(
         output.contains("transactions belong in the service layer, never in controllers"), output);
@@ -988,7 +988,7 @@ class ArchitectureTest {
         dependencies { implementation 'org.springframework:spring-web' }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("repositories must not depend on web layer classes"), output);
     assertTrue(output.contains("demo.repository.DemoRepository"), output);
@@ -1025,7 +1025,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(
         output.contains("services must never depend on the presentation layer"), output);
@@ -1054,7 +1054,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(
         output.contains("test frameworks must not leak into production code"), output);
@@ -1075,7 +1075,7 @@ class ArchitectureTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("production code must not call Thread.sleep"), output);
     assertTrue(output.contains("DemoService.delay()"), output);
@@ -1089,7 +1089,7 @@ class ArchitectureTest {
   }
 
   private void write(String path, String text) throws IOException {
-    var file = build.resolve(path);
+      Path file = build.resolve(path);
     Files.createDirectories(file.getParent());
     Files.writeString(file, text);
   }
