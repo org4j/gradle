@@ -5,7 +5,7 @@ build file says only what is particular to it.
 
 | Plugin | For | What it gives |
 |---|---|---|
-| `io.github.org4j.java` | every Java project | Java from the catalog, the Spring Boot BOM, Lombok, JUnit, `-parameters`, google-java-format checked by `check`, every javac warning an error (`-Xlint:all -Werror`), Error Prone's default checks, JSpecify and NullAway (an error), every `src/main` package `@NullMarked` (`verifyNullMarked`), no workaround markers (`verifyNoWorkarounds`), one architecture (`verifyArchitecture`, see below), platform first (`verifyOrg4jFirst`, see below) |
+| `io.github.org4j.java` | every Java project | Java from the catalog, the Spring Boot BOM, Lombok, JUnit, `-parameters`, google-java-format checked by `check`, every javac warning an error (`-Xlint:all -Werror`), Error Prone's default checks, JSpecify and NullAway (an error), every `src/main` package `@NullMarked` (`verifyNullMarked`), no workaround markers (`verifyNoWorkarounds`), no `var` (`verifyNoVar`), one architecture (`verifyArchitecture`, see below), platform first (`verifyOrg4jFirst`, see below) |
 | `io.github.org4j.library` | org4j libraries | `io.github.org4j.java`, org4j's group and version, sources, configuration metadata |
 | `io.github.org4j.module` | the app and its modules | `io.github.org4j.java`, the Spring Modulith BOM, integration tests |
 | `io.github.org4j.integration-test` | anything with integration tests | `src/integrationTest` (`*IT`) as a JVM test suite, run by `check` |
@@ -32,6 +32,12 @@ fails on what marks a workaround instead (`verifyNoWorkarounds`, in `io.github.o
 
 A `ponytail:` comment marks a deliberate simplification with its limit and upgrade path, listed in the
 debt ledger; it is allowed. An open question goes to the backlog, not into the code.
+
+## Explicit types
+
+Every variable spells out its type. `check` fails on `var` in any Java source set under `src`
+(`verifyNoVar`, in `io.github.org4j.java`): a local, a loop variable, a resource, a lambda parameter or a
+record pattern, each named by file and line. The word in a string or comment is not a use.
 
 ## One architecture
 

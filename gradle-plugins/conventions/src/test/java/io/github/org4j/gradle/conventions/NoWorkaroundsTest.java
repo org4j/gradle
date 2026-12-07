@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
+import org.gradle.testkit.runner.BuildResult;
 import org.gradle.testkit.runner.GradleRunner;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -48,7 +50,7 @@ class NoWorkaroundsTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("src/main/java/demo/Payment.java:4: a workaround comment"), output);
     assertTrue(output.contains("src/main/java/demo/Payment.java:7: a workaround comment"), output);
@@ -78,7 +80,7 @@ class NoWorkaroundsTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("Cards.java:4: @SuppressWarnings without a // reason"), output);
     assertTrue(output.contains("CardsTest.java:4: a disabled test"), output);
@@ -110,7 +112,7 @@ class NoWorkaroundsTest {
         }
         """);
 
-    var result = runner().build();
+      BuildResult result = runner().build();
 
     assertTrue(result.getOutput().contains("BUILD SUCCESSFUL"), result.getOutput());
   }
@@ -124,7 +126,7 @@ class NoWorkaroundsTest {
         tasks.withType(Test).configureEach { ignoreFailures = true }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("build.gradle:2: a check turned off"), output);
   }
@@ -137,7 +139,7 @@ class NoWorkaroundsTest {
   }
 
   private void write(String path, String content) throws IOException {
-    var file = build.resolve(path);
+      Path file = build.resolve(path);
     Files.createDirectories(file.getParent());
     Files.writeString(file, content);
   }

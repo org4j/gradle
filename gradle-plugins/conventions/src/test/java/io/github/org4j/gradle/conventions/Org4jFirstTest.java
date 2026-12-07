@@ -42,7 +42,7 @@ class Org4jFirstTest {
         }
         """);
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(
         output.contains(
@@ -60,7 +60,7 @@ class Org4jFirstTest {
         dependencies { implementation 'org.springframework:spring-web' }
         """);
 
-    var output = runner().build().getOutput();
+      String output = runner().build().getOutput();
 
     assertFalse(output.contains("but org4j provides it"), output);
   }
@@ -74,7 +74,7 @@ class Org4jFirstTest {
         dependencies { api 'org.springframework.boot:spring-boot-starter-data-redis' }
         """);
 
-    var output = runner().build().getOutput();
+      String output = runner().build().getOutput();
 
     assertFalse(output.contains("but org4j provides it"), output);
   }
@@ -87,7 +87,7 @@ class Org4jFirstTest {
   }
 
   private void write(String path, String text) throws IOException {
-    var file = build.resolve(path);
+      Path file = build.resolve(path);
     Files.createDirectories(file.getParent());
     Files.writeString(file, text);
   }

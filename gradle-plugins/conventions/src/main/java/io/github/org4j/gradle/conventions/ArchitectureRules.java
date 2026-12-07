@@ -9,20 +9,9 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noMethods;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
 import com.tngtech.archunit.base.DescribedPredicate;
-import com.tngtech.archunit.core.domain.JavaClass;
-import com.tngtech.archunit.core.domain.JavaClasses;
-import com.tngtech.archunit.core.domain.JavaConstructorCall;
-import com.tngtech.archunit.core.domain.JavaField;
-import com.tngtech.archunit.core.domain.JavaMethod;
-import com.tngtech.archunit.core.domain.JavaModifier;
-import com.tngtech.archunit.core.domain.JavaParameterizedType;
-import com.tngtech.archunit.core.domain.JavaType;
-import com.tngtech.archunit.core.domain.JavaWildcardType;
+import com.tngtech.archunit.core.domain.*;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
-import com.tngtech.archunit.lang.ArchCondition;
-import com.tngtech.archunit.lang.ArchRule;
-import com.tngtech.archunit.lang.ConditionEvents;
-import com.tngtech.archunit.lang.SimpleConditionEvent;
+import com.tngtech.archunit.lang.*;
 import com.tngtech.archunit.library.GeneralCodingRules;
 import java.io.File;
 import java.nio.file.Files;
@@ -231,13 +220,13 @@ public final class ArchitectureRules {
       describe(
           "a throwable other than GeneralException",
           call -> {
-            var origin = call.getOrigin();
+              JavaCodeUnit origin = call.getOrigin();
             if (origin.isConstructor() && origin.getModifiers().contains(JavaModifier.PRIVATE)) {
               return false;
             }
-            var owner = call.getTargetOwner();
+              JavaClass owner = call.getTargetOwner();
             // A GeneralException or its subclass builds its own superclass: super(...).
-            var from = origin.getOwner();
+              JavaClass from = origin.getOwner();
             if (origin.isConstructor()
                 && from.isAssignableTo(GENERAL_EXCEPTION)
                 && from.getRawSuperclass().map(owner::equals).orElse(false)) {
@@ -250,7 +239,7 @@ public final class ArchitectureRules {
                 || owner.getName().equals(GENERAL_EXCEPTION)) {
               return false;
             }
-            var name = owner.getSimpleName();
+              String name = owner.getSimpleName();
             return owner.isAssignableTo(Throwable.class)
                 || name.endsWith("Exception")
                 || name.endsWith("Error");
@@ -495,17 +484,17 @@ public final class ArchitectureRules {
 
   public static List<String> violations(
       Collection<File> classDirs, File sources, boolean service) {
-    var all =
+      JavaClasses all =
         new ClassFileImporter()
             .importPaths(classDirs.stream().filter(File::isDirectory).map(File::toPath).toList());
     JavaClasses ours = all.that(fromSources(sources.toPath()));
-    var found = new ArrayList<String>();
-    var rules = new ArrayList<>(RULES);
+      ArrayList<String> found = new ArrayList<>();
+      ArrayList<ArchRule> rules = new ArrayList<>(RULES);
     if (service) {
       rules.addAll(SERVICE_RULES);
     }
-    for (var rule : rules) {
-      var result = rule.evaluate(ours);
+    for (ArchRule rule : rules) {
+        EvaluationResult result = rule.evaluate(ours);
       if (result.hasViolation()) {
         found.add(result.getFailureReport().toString());
       }
@@ -514,7 +503,7 @@ public final class ArchitectureRules {
   }
 
   private static boolean isValue(JavaType type) {
-    var raw = type.toErasure();
+      JavaClass raw = type.toErasure();
     if (raw.isPrimitive() || (raw.isArray() && raw.getBaseComponentType().isPrimitive())) {
       return true;
     }
@@ -531,8 +520,8 @@ public final class ArchitectureRules {
         || map.getActualTypeArguments().size() != 2) {
       return false;
     }
-    var key = map.getActualTypeArguments().get(0);
-    var value = map.getActualTypeArguments().get(1);
+      JavaType key = map.getActualTypeArguments().get(0);
+      JavaType value = map.getActualTypeArguments().get(1);
     return key.toErasure().getName().equals("java.lang.String")
         && value.toErasure().getName().equals("java.lang.Object")
         && (!(value instanceof JavaWildcardType wildcard)
@@ -566,13 +555,13 @@ public final class ArchitectureRules {
     return new ArchCondition<>("take a String... or Object...") {
       @Override
       public void check(JavaMethod method, ConditionEvents events) {
-        var parameters = method.getRawParameterTypes();
+          List<JavaClass> parameters = method.getRawParameterTypes();
         if (parameters.isEmpty()
             || method.getName().equals("main")
             || method.getModifiers().contains(JavaModifier.SYNTHETIC)) {
           return;
         }
-        var last = parameters.get(parameters.size() - 1);
+          JavaClass last = parameters.get(parameters.size() - 1);
         if (last.isArray()
             && Set.of("java.lang.String", "java.lang.Object")
                 .contains(last.getComponentType().getName())) {
@@ -594,7 +583,7 @@ public final class ArchitectureRules {
                   item, item.getFullName() + " has no declared constructors"));
           return;
         }
-        for (var ctor : item.getConstructors()) {
+        for (JavaConstructor ctor : item.getConstructors()) {
           if (!ctor.getModifiers().contains(JavaModifier.PRIVATE)) {
             events.add(
                 SimpleConditionEvent.violated(
@@ -612,7 +601,7 @@ public final class ArchitectureRules {
     return new ArchCondition<>("have only static methods") {
       @Override
       public void check(JavaClass item, ConditionEvents events) {
-        for (var method : item.getMethods()) {
+        for (JavaMethod method : item.getMethods()) {
           if (!method.getModifiers().contains(JavaModifier.STATIC)
               && !method.getModifiers().contains(JavaModifier.SYNTHETIC)) {
             events.add(
@@ -631,7 +620,7 @@ public final class ArchitectureRules {
     return new ArchCondition<>("have only static fields") {
       @Override
       public void check(JavaClass item, ConditionEvents events) {
-        for (var field : item.getFields()) {
+        for (JavaField field : item.getFields()) {
           if (!field.getModifiers().contains(JavaModifier.STATIC)
               && !field.getModifiers().contains(JavaModifier.SYNTHETIC)) {
             events.add(

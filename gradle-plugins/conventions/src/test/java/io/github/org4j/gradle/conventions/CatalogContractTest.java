@@ -18,14 +18,14 @@ class CatalogContractTest {
     write("settings.gradle", "dependencyResolutionManagement { repositories { mavenCentral() } }");
     write("build.gradle", "plugins { id 'io.github.org4j.java' }");
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("No version catalog `libs`"), output);
   }
 
   @Test
   void aCatalogMissingAnAliasNamesIt() throws IOException {
-    var catalog =
+      String catalog =
         Files.readString(Path.of(System.getProperty("catalog")))
             .replaceAll("(?m)^lombok = .*$", "")
             .replaceAll("(?m)^java = .*$", "");
@@ -40,7 +40,7 @@ class CatalogContractTest {
         """);
     write("build.gradle", "plugins { id 'io.github.org4j.java' }");
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("The catalog `libs` lacks lombok, versions.java"), output);
   }
@@ -59,7 +59,7 @@ class CatalogContractTest {
             .formatted(System.getProperty("catalog")));
     write("build.gradle", "plugins { id 'io.github.org4j.library' }");
 
-    var output = runner().buildAndFail().getOutput();
+      String output = runner().buildAndFail().getOutput();
 
     assertTrue(output.contains("set version in gradle.properties"), output);
   }
@@ -87,7 +87,7 @@ class CatalogContractTest {
         }
         """);
 
-    var output = runner().withArguments("printVersion").build().getOutput();
+      String output = runner().withArguments("printVersion").build().getOutput();
 
     assertTrue(output.contains("version=1.2.3-SNAPSHOT"), output);
   }
@@ -113,7 +113,7 @@ class CatalogContractTest {
         """);
     write("build.gradle", "plugins { id 'io.github.org4j.library' }");
 
-    var output =
+      String output =
         runner()
             .withArguments("outgoingVariants", "--variant", "runtimeElements")
             .build()
@@ -131,7 +131,7 @@ class CatalogContractTest {
   }
 
   private void write(String path, String text) throws IOException {
-    var file = build.resolve(path);
+      Path file = build.resolve(path);
     Files.createDirectories(file.getParent());
     Files.writeString(file, text);
   }
