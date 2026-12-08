@@ -211,7 +211,7 @@ public final class ArchitectureRules {
           "com.fasterxml.jackson.databind.node.ArrayNode",
           "com.fasterxml.jackson.databind.node.JsonNodeFactory");
 
-  private static final String GENERAL_EXCEPTION = "io.github.org4j.error.GeneralException";
+  private static final String GENERAL_EXCEPTION = "io.github.org4j.error.exception.GeneralException";
 
   private static final Set<String> COMPILER_THROWABLES =
       Set.of("java.lang.MatchException", "java.lang.IncompatibleClassChangeError");

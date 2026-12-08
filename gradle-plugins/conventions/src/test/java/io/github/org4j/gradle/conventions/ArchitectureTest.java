@@ -459,12 +459,12 @@ class ArchitectureTest {
   void aServiceMayThrowItsOwnGeneralException() throws IOException {
     // A stand-in for the error library's class, with the same name.
     write(
-        "src/main/java/io/github/org4j/error/package-info.java",
-        "@org.jspecify.annotations.NullMarked\npackage io.github.org4j.error;\n");
+        "src/main/java/io/github/org4j/error/exception/package-info.java",
+        "@org.jspecify.annotations.NullMarked\npackage io.github.org4j.error.exception;\n");
     write(
-        "src/main/java/io/github/org4j/error/GeneralException.java",
+        "src/main/java/io/github/org4j/error/exception/GeneralException.java",
         """
-        package io.github.org4j.error;
+        package io.github.org4j.error.exception;
 
         public class GeneralException extends RuntimeException {
           private static final long serialVersionUID = 1L;
@@ -479,7 +479,7 @@ class ArchitectureTest {
         """
         package demo.service;
 
-        import io.github.org4j.error.GeneralException;
+        import io.github.org4j.error.exception.GeneralException;
 
         public class EmailTaken extends GeneralException {
           private static final long serialVersionUID = 1L;
@@ -494,7 +494,7 @@ class ArchitectureTest {
         """
         package demo.service;
 
-        import io.github.org4j.error.GeneralException;
+        import io.github.org4j.error.exception.GeneralException;
 
         public class DemoService {
           public void register(boolean taken, boolean down) {
