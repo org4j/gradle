@@ -12,6 +12,7 @@ lombok = "1.18.48"
 shedlock = "7.11.0"
 spotless = "8.11.0"
 wiremock = "3.13.2"
+telegram-bot-api = "10.4.0"
 aws-sdk = "2.59.0"
 google-java-format = "1.30.0"
 bouncycastle = "1.87"
@@ -72,6 +73,7 @@ http-message-signatures = { module = "com.authlete:http-message-signatures", ver
 starter-data-redis = { module = "org.springframework.boot:spring-boot-starter-data-redis" }
 starter-mail = { module = "org.springframework.boot:spring-boot-starter-mail" }
 starter-kafka = { module = "org.springframework.boot:spring-boot-starter-kafka" }
+caffeine = { module = "com.github.ben-manes.caffeine:caffeine" }
 starter-oauth2-resource-server = { module = "org.springframework.boot:spring-boot-starter-security-oauth2-resource-server" }
 starter-oauth2-client = { module = "org.springframework.boot:spring-boot-starter-security-oauth2-client" }
 starter-security = { module = "org.springframework.boot:spring-boot-starter-security" }
@@ -90,6 +92,7 @@ spring-boot-testcontainers = { module = "org.springframework.boot:spring-boot-te
 modulith-core = { module = "org.springframework.modulith:spring-modulith-core" }
 archunit = { module = "com.tngtech.archunit:archunit", version.ref = "archunit" }
 springdoc-ui = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc" }
+telegram-bot-api = { module = "com.github.pengrad:java-telegram-bot-api", version.ref = "telegram-bot-api" }
 spring-web = { module = "org.springframework:spring-web" }
 spring-webmvc = { module = "org.springframework:spring-webmvc" }
 spring-boot-http-client = { module = "org.springframework.boot:spring-boot-http-client" }
