@@ -33,6 +33,7 @@ filestore = "1.2.0"
 outbox = "1.0.0"
 idempotency = "1.2.0"
 phone-auth = "1.2.0"
+attestation = "1.0.0"
 observability = "1.1.0"
 keycloak-admin = "1.1.0"
 security = "1.3.0"
@@ -129,6 +130,7 @@ breaker = { module = "io.github.org4j:breaker", version.ref = "breaker" }
 outbox = { module = "io.github.org4j:outbox", version.ref = "outbox" }
 idempotency = { module = "io.github.org4j:idempotency", version.ref = "idempotency" }
 phone-auth = { module = "io.github.org4j:phone-auth", version.ref = "phone-auth" }
+attestation = { module = "io.github.org4j:attestation", version.ref = "attestation" }
 config = { module = "io.github.org4j:config", version.ref = "config" }
 filestore = { module = "io.github.org4j:filestore", version.ref = "filestore" }
 
