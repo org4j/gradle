@@ -16,6 +16,7 @@ telegram-bot-api = "10.4.0"
 aws-sdk = "2.59.0"
 google-java-format = "1.30.0"
 bouncycastle = "1.87"
+webauthn4j = "0.32.1.RELEASE"
 # The hub's own version: its catalog and plugins. On a branch it is the line (1.x-SNAPSHOT, local
 # builds only); a release tag vX.Y.Z publishes the catalog with X.Y.Z here (README.md §Versions).
 org4j = "1.x-SNAPSHOT"
@@ -108,6 +109,7 @@ spring-security-test = { module = "org.springframework.security:spring-security-
 spring-security-crypto = { module = "org.springframework.security:spring-security-crypto" }
 # Argon2id for Spring Security's Argon2PasswordEncoder.
 bcprov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+webauthn4j-appattest = { module = "com.webauthn4j:webauthn4j-appattest", version.ref = "webauthn4j" }
 jakarta-servlet = { module = "jakarta.servlet:jakarta.servlet-api" }
 jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind" }
 jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations" }
