@@ -17,6 +17,8 @@ aws-sdk = "2.59.0"
 google-java-format = "1.30.0"
 bouncycastle = "1.87"
 webauthn4j = "0.32.1.RELEASE"
+# The Keycloak a Keycloak extension is built and tested on: the image identity-infra runs.
+keycloak = "26.8.2"
 # The hub's own version: its catalog and plugins. On a branch it is the line (1.x-SNAPSHOT, local
 # builds only); a release tag vX.Y.Z publishes the catalog with X.Y.Z here (README.md §Versions).
 org4j = "1.x-SNAPSHOT"
@@ -143,6 +145,10 @@ shedlock-jdbc = { module = "net.javacrumbs.shedlock:shedlock-provider-jdbc-templ
 
 openapi-generator-gradle = { module = "org.openapitools:openapi-generator-gradle-plugin", version.ref = "openapi-generator" }
 wiremock = { module = "org.wiremock:wiremock-standalone", version.ref = "wiremock" }
+keycloak-core = { module = "org.keycloak:keycloak-core", version.ref = "keycloak" }
+keycloak-server-spi = { module = "org.keycloak:keycloak-server-spi", version.ref = "keycloak" }
+keycloak-server-spi-private = { module = "org.keycloak:keycloak-server-spi-private", version.ref = "keycloak" }
+keycloak-services = { module = "org.keycloak:keycloak-services", version.ref = "keycloak" }
 spotless-gradle = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }
 errorprone-gradle = { module = "net.ltgt.gradle:gradle-errorprone-plugin", version.ref = "errorprone-gradle" }
 errorprone-core = { module = "com.google.errorprone:error_prone_core", version.ref = "errorprone" }
