@@ -17,6 +17,7 @@ aws-sdk = "2.59.0"
 google-java-format = "1.30.0"
 bouncycastle = "1.87"
 webauthn4j = "0.32.1.RELEASE"
+google-auth = "1.60.0"
 # The Keycloak a Keycloak extension is built and tested on: the image identity-infra runs.
 keycloak = "26.8.2"
 # The hub's own version: its catalog and plugins. On a branch it is the line (1.x-SNAPSHOT, local
@@ -114,6 +115,8 @@ spring-security-crypto = { module = "org.springframework.security:spring-securit
 # Argon2id for Spring Security's Argon2PasswordEncoder.
 bcprov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
 webauthn4j-appattest = { module = "com.webauthn4j:webauthn4j-appattest", version.ref = "webauthn4j" }
+# A Google service account's access tokens, for Play Integrity's decode call.
+google-auth = { module = "com.google.auth:google-auth-library-oauth2-http", version.ref = "google-auth" }
 jakarta-servlet = { module = "jakarta.servlet:jakarta.servlet-api" }
 jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind" }
 jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations" }
