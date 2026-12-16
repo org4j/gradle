@@ -18,6 +18,8 @@ google-java-format = "1.30.0"
 bouncycastle = "1.87"
 webauthn4j = "0.32.1.RELEASE"
 google-auth = "1.60.0"
+# The Keycloak a Keycloak extension is built and tested on: the image identity-infra runs.
+keycloak = "26.8.2"
 # The hub's own version: its catalog and plugins. On a branch it is the line (1.x-SNAPSHOT, local
 # builds only); a release tag vX.Y.Z publishes the catalog with X.Y.Z here (README.md §Versions).
 org4j = "1.x-SNAPSHOT"
@@ -33,7 +35,8 @@ vault = "1.1.0"
 filestore = "1.2.0"
 outbox = "1.0.0"
 idempotency = "1.2.0"
-phone-auth = "1.3.0"
+phone-auth = "1.4.0"
+four-eyes = "1.0.0"
 attestation = "1.1.1"
 observability = "1.1.0"
 keycloak-admin = "1.1.0"
@@ -133,6 +136,7 @@ breaker = { module = "io.github.org4j:breaker", version.ref = "breaker" }
 outbox = { module = "io.github.org4j:outbox", version.ref = "outbox" }
 idempotency = { module = "io.github.org4j:idempotency", version.ref = "idempotency" }
 phone-auth = { module = "io.github.org4j:phone-auth", version.ref = "phone-auth" }
+four-eyes = { module = "io.github.org4j:four-eyes", version.ref = "four-eyes" }
 attestation = { module = "io.github.org4j:attestation", version.ref = "attestation" }
 config = { module = "io.github.org4j:config", version.ref = "config" }
 filestore = { module = "io.github.org4j:filestore", version.ref = "filestore" }
@@ -146,6 +150,10 @@ shedlock-jdbc = { module = "net.javacrumbs.shedlock:shedlock-provider-jdbc-templ
 
 openapi-generator-gradle = { module = "org.openapitools:openapi-generator-gradle-plugin", version.ref = "openapi-generator" }
 wiremock = { module = "org.wiremock:wiremock-standalone", version.ref = "wiremock" }
+keycloak-core = { module = "org.keycloak:keycloak-core", version.ref = "keycloak" }
+keycloak-server-spi = { module = "org.keycloak:keycloak-server-spi", version.ref = "keycloak" }
+keycloak-server-spi-private = { module = "org.keycloak:keycloak-server-spi-private", version.ref = "keycloak" }
+keycloak-services = { module = "org.keycloak:keycloak-services", version.ref = "keycloak" }
 spotless-gradle = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }
 errorprone-gradle = { module = "net.ltgt.gradle:gradle-errorprone-plugin", version.ref = "errorprone-gradle" }
 errorprone-core = { module = "com.google.errorprone:error_prone_core", version.ref = "errorprone" }
